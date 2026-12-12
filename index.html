@@ -503,8 +503,9 @@
     const filterBar = document.getElementById("filterBar");
     const sectionsContainer = document.getElementById("sectionsContainer");
 
-    // Alle eindeutigen Kategorien in der Reihenfolge ihres Auftretens sammeln
-    const kategorien = [...new Set(webseiten.map(site => site.kategorie))];
+    // Alle eindeutigen Kategorien alphabetisch (A-Z) sortieren
+    const kategorien = [...new Set(webseiten.map(site => site.kategorie))]
+      .sort((a, b) => a.localeCompare(b, "de", { sensitivity: "base" }));
     let aktiveKategorie = "Alle";
 
     function getInitials(name) {
